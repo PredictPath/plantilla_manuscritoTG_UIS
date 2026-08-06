@@ -1,0 +1,154 @@
+% !TEX root = ../main.tex
+%%=====================================================================
+%%  estructura.tex
+%%  Configuración base de la clase icontecUIS (normas ICONTEC - UIS).
+%%
+%%  ⚠ NORMALMENTE NO NECESITAS EDITAR ESTE ARCHIVO.
+%%    Tus datos van en  config/metadatos.tex
+%%    Tus paquetes extra van en  config/preambulo.tex
+%%
+%%  Basado en la clase icontecUIS de Imer A. Robles Rodríguez (UIS, 2018).
+%%
+%%  Este archivo NO se compila solo: se carga desde main.tex.
+%%=====================================================================
+
+%---------------------------------------------------------------------
+% Codificación e idioma
+%---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{csquotes}          % requerido por biblatex
+
+\renewcommand{\familydefault}{\rmdefault}   % fuente con serifas (ICONTEC)
+
+%---------------------------------------------------------------------
+% Bibliografía (biblatex + biber, estilo ICONTEC autor-año)
+% Se carga UNA SOLA VEZ aquí. No vuelvas a cargar biblatex en otro lado.
+%---------------------------------------------------------------------
+\usepackage[
+  backend=biber,
+  bibstyle=icontec-imer,   % archivo icontec-imer.bbx en la raíz del proyecto
+  citestyle=authoryear,    % citas tipo (Autor, año) -> usa \parencite{}
+  autocite=inline,
+  sortcites=true,
+  sorting=nyt,
+  maxcitenames=3,
+  maxbibnames=99,
+  url=true, doi=true, isbn=false,
+  giveninits=true,
+  uniquename=false
+]{biblatex}
+
+%---------------------------------------------------------------------
+% Paquetes de uso general
+%---------------------------------------------------------------------
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{float}          % figuras/tablas con [H]
+\usepackage{placeins}       % \FloatBarrier
+\usepackage{booktabs}
+\usepackage{lscape}         % páginas horizontales
+\usepackage{siunitx}
+\usepackage{needspace}
+\usepackage{datetime}
+\usepackage{setspace}
+\usepackage{titlesec}
+
+%---------------------------------------------------------------------
+% Márgenes y tamaño de página (carta, 2.54 cm por lado)
+%---------------------------------------------------------------------
+\usepackage{geometry}
+\geometry{
+  papersize = {216mm, 279mm},
+  top = 2.54cm, left = 2.54cm, bottom = 2.54cm, right = 2.54cm,
+  foot = 1cm,
+  nomarginpar,
+  head = 18pt,
+  headsep = 18pt
+}
+
+%---------------------------------------------------------------------
+% Enlaces y marcadores del PDF
+%---------------------------------------------------------------------
+\usepackage[pdftex,
+  hidelinks,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  linktoc=all
+]{hyperref}
+\usepackage{bookmark}
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+%---------------------------------------------------------------------
+% Formato de títulos según norma (niveles 1 a 4)
+%---------------------------------------------------------------------
+\newcommand{\periodafter}[1]{#1.}
+
+\titleformat{\section}
+  {\raggedright\normalfont\bfseries}
+  {\thesection.}{0.5em}{}
+\titlespacing{\section}{0pt}{*4}{*1}
+
+\titleformat{\subsection}
+  {\raggedright\normalfont\bfseries\itshape}
+  {\thesubsection.}{0.5em}{}
+\titlespacing{\subsection}{0pt}{*4}{*1}
+
+\titleformat{\subsubsection}[runin]
+  {\normalfont\bfseries}
+  {\thesubsubsection.}{0.5em}{\periodafter}
+\titlespacing{\subsubsection}{1.27cm}{*4}{*1}
+
+% Nivel 4: \subsubsubsection (1.2.3.1), estilo APA en línea
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\titleformat{\subsubsubsection}[runin]
+  {\normalfont\bfseries\itshape}
+  {\thesubsubsubsection.}{0.5em}{\periodafter}
+\titlespacing{\subsubsubsection}{1.27cm}{*2}{0.5em}
+
+\makeatletter
+\renewcommand*\l@subsubsubsection{\@dottedtocline{4}{10.5em}{5.0em}}
+\makeatother
+
+% Numerar hasta nivel 4; mostrar en el índice hasta nivel 3
+\AtBeginDocument{%
+  \setcounter{secnumdepth}{4}%
+  \setcounter{tocdepth}{3}%
+}
+
+%---------------------------------------------------------------------
+% Comando de ayuda para insertar figuras rápido
+% \figura{ruta/imagen}{Título de la figura}{ancho 0-1}{Fuente: ...}
+%---------------------------------------------------------------------
+\newcommand{\figura}[4]{%
+  \begin{figure}[H]
+    \begin{minipage}{\textwidth}
+      \caption[#2]{\raggedright #2}
+      \label{fig:#2}
+      \begin{center}
+        \includegraphics[width=#3\textwidth]{#1}\\
+      \end{center}
+      #4
+    \end{minipage}
+  \end{figure}
+}
+
+%---------------------------------------------------------------------
+% Sangría de párrafo e interlineado (norma ICONTEC)
+%---------------------------------------------------------------------
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt plus 0pt minus 0pt}
+\setstretch{1}
+
+\AtBeginDocument{%
+  \setlength{\parindent}{1.27cm}%
+  \setlength{\parskip}{0pt plus 0pt minus 0pt}%
+  \setstretch{1}%
+}

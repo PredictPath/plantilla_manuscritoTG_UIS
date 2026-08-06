@@ -1,0 +1,101 @@
+% !TEX root = ../main.tex
+%%=====================================================================
+%%  MARCO REFERENCIAL (marco teórico + estado del arte)
+%%  Este capítulo suele ser el más largo. Organízalo de lo general a lo
+%%  específico: primero los conceptos que el lector necesita, al final
+%%  los trabajos directamente relacionados con el tuyo.
+%%=====================================================================
+
+\newpage
+\chapter{Marco Referencial}
+\label{sec:marco}
+
+Párrafo introductorio: describe cómo está compuesto el capítulo.
+En la sección~\ref{sec:concepto1} se presenta [concepto base].
+La sección~\ref{sec:concepto2} desarrolla [concepto intermedio].
+Finalmente, la sección~\ref{sec:estadoarte} revisa los trabajos relacionados.
+
+\section{Primer Concepto}
+\label{sec:concepto1}
+
+Desarrolla aquí el primer bloque conceptual. Cada afirmación tomada de otro
+autor debe ir citada~\parencite{clave1}. Las citas con biblatex se hacen así:
+
+\begin{itemize}[nosep]
+  \item \verb|\parencite{clave}| $\rightarrow$ (Autor, 2024) — la más usada.
+  \item \verb|\textcite{clave}| $\rightarrow$ Autor (2024) — cuando el autor es
+        parte de la frase.
+  \item \verb|\parencite[p.~45]{clave}| $\rightarrow$ para citar una página.
+\end{itemize}
+
+\subsection{Un subtema}
+\label{sec:subtema}
+
+Los niveles disponibles son \verb|\section|, \verb|\subsection|,
+\verb|\subsubsection| y \verb|\subsubsubsection|. No bajes más de ahí:
+si necesitas un quinto nivel, probablemente conviene reorganizar el contenido.
+
+\section{Segundo Concepto}
+\label{sec:concepto2}
+
+%---------------------------------------------------------------------
+% EJEMPLO DE FIGURA
+% El caption va ANTES de la imagen (norma ICONTEC).
+% Coloca tus imágenes en la carpeta figuras/
+%---------------------------------------------------------------------
+\begin{figure}[H]
+\caption[Título corto que aparece en el índice de figuras]{Título completo de
+la figura, que puede ser más descriptivo y extenderse en varias líneas
+explicando lo que se observa.}
+\centering
+\includegraphics[width=0.7\linewidth]{ejemplo.png}
+\label{fig:ejemplo}
+\end{figure}
+
+Toda figura debe mencionarse en el texto antes de aparecer, como en la
+Figura~\ref{fig:ejemplo}. Si no la mencionas, sobra.
+
+%---------------------------------------------------------------------
+% EJEMPLO DE TABLA
+% El caption también va ANTES de la tabla.
+%---------------------------------------------------------------------
+\begin{table}[H]
+\caption[Título corto de la tabla]{Título completo y descriptivo de la tabla.}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Método} & \textbf{Métrica 1} & \textbf{Métrica 2} \\
+\midrule
+Método A & 0.85 & 0.72 \\
+Método B & 0.91 & 0.68 \\
+Método C & 0.88 & 0.79 \\
+\bottomrule
+\end{tabular}
+\label{tab:ejemplo}
+\end{table}
+
+La Tabla~\ref{tab:ejemplo} muestra [interpretación]. Nunca dejes una tabla
+sin comentar: el lector necesita saber qué debe concluir de ella.
+
+%---------------------------------------------------------------------
+% EJEMPLO DE ECUACIÓN
+%---------------------------------------------------------------------
+Las ecuaciones numeradas se referencian como la Ecuación~\ref{eq:ejemplo}:
+
+\begin{equation}
+\label{eq:ejemplo}
+\hat{y} = \frac{1}{n}\sum_{i=1}^{n} f(x_i; \theta)
+\end{equation}
+
+\noindent donde $n$ es el número de muestras, $x_i$ la $i$-ésima observación y
+$\theta$ los parámetros del modelo. Define siempre cada símbolo justo después
+de la ecuación.
+
+\section{Trabajos Relacionados}
+\label{sec:estadoarte}
+
+Revisa aquí lo que otros ya hicieron sobre tu problema específico. Un error
+común es convertir esta sección en una lista de resúmenes inconexos
+(``X hizo A. Y hizo B. Z hizo C.''). En vez de eso, agrupa por enfoque o por
+limitación, compara entre sí los trabajos y termina señalando el vacío que
+tu trabajo llena~\parencite{clave2}.

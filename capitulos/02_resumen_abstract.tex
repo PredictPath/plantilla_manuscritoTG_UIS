@@ -1,0 +1,87 @@
+% !TEX root = ../main.tex
+%%=====================================================================
+%%  RESUMEN Y ABSTRACT
+%%  Formato exigido por la biblioteca UIS: Título, Autores, Palabras clave
+%%  y Descripción, con la nota al pie de * y **.
+%%  Extensión sugerida: máximo una página cada uno.
+%%=====================================================================
+
+\newpage
+\chapter*{Resumen}
+\label{sec:resumen}
+\thispagestyle{plain}
+
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\textbf{Título:} Escribe aquí el título completo de tu trabajo de grado*
+
+\textbf{Autores:} Nombre del Primer Autor y Nombre del Segundo Autor**
+
+\textbf{Palabras clave:} Palabra 1, Palabra 2, Palabra 3, Palabra 4.
+
+\textbf{Descripción:}
+
+Primer párrafo: contexto y problema. Explica en qué área se sitúa el trabajo,
+por qué el problema importa y qué vacío existe actualmente. Escribe para alguien
+que conoce el área general pero no tu tema específico.
+
+Segundo párrafo: qué hiciste y qué encontraste. Describe brevemente el enfoque
+o método empleado y cierra con los resultados principales, incluyendo cifras
+concretas cuando las tengas (porcentajes, métricas, tamaños de muestra).
+Evita anticipar conclusiones que no se sustenten en el documento.
+
+\endgroup
+
+% ==== Nota al pie ICONTEC (solo en esta página) ====
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south west, xshift=1.8cm, yshift=1.3cm] at (current page.south west){
+    \begin{minipage}{0.85\textwidth}
+        \rule[2pt]{3cm}{0.4pt}\\[-1pt]
+        {\footnotesize
+        * \NotaTrabajo\\
+        ** \NotaFacultad}
+    \end{minipage}
+};
+\end{tikzpicture}
+
+
+\newpage
+\chapter*{Abstract}
+\label{sec:abstract}
+\thispagestyle{plain}
+
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\textbf{Title:} Write here the full title of your thesis in English*
+
+\textbf{Authors:} First Author Name and Second Author Name**
+
+\textbf{Keywords:} Keyword 1, Keyword 2, Keyword 3, Keyword 4.
+
+\textbf{Description:}
+
+First paragraph: context and problem statement, translated from the Spanish
+version. Keep both versions equivalent in content and length.
+
+Second paragraph: methods and main findings, with the same figures reported in
+the Spanish abstract.
+
+\endgroup
+
+% ==== ICONTEC footnote for the abstract page ====
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south west, xshift=1.8cm, yshift=1.3cm] at (current page.south west){
+    \begin{minipage}{0.85\textwidth}
+        \rule[2pt]{3cm}{0.4pt}\\[-1pt]
+        {\footnotesize
+        * \NotaTrabajoEN\\
+        ** \NotaFacultad}
+    \end{minipage}
+};
+\end{tikzpicture}

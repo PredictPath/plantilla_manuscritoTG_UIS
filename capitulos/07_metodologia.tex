@@ -1,0 +1,56 @@
+% !TEX root = ../main.tex
+%%=====================================================================
+%%  METODOLOGÍA / MATERIALES Y MÉTODOS
+%%  Criterio de calidad: otra persona debería poder repetir tu trabajo
+%%  leyendo solo este capítulo. Escribe en pasado y en voz activa o
+%%  impersonal, de forma consistente en todo el documento.
+%%=====================================================================
+
+\newpage
+\chapter{Metodología}
+\label{sec:metodologia}
+
+Párrafo introductorio: resume en pocas líneas el flujo completo del trabajo y
+anuncia las secciones del capítulo.
+
+\section{Materiales / Datos}
+\label{sec:materiales}
+
+Describe la fuente de los datos o materiales: origen, tamaño, condiciones de
+adquisición, licencia de uso y cualquier criterio de inclusión o exclusión.
+Si usaste una base de datos pública, cítala~\parencite{clave1}.
+
+\section{Preprocesamiento}
+\label{sec:preprocesamiento}
+
+Qué transformaciones se aplicaron y por qué. Incluye las decisiones que podrían
+afectar los resultados (filtrado, normalización, particiones, semillas).
+
+\section{Método Propuesto}
+\label{sec:metodo}
+
+El núcleo del capítulo. Explica el procedimiento paso a paso. Si el método tiene
+varias etapas, dedica una subsección a cada una.
+
+%% Ejemplo de pseudocódigo (paquete algorithm2e):
+% \begin{monoalgorithm}[H]
+% \KwIn{Descripción de las entradas}
+% \KwOut{Descripción de las salidas}
+% \For{cada elemento $x_i$}{
+%     Calcular $s_i \leftarrow f(x_i)$\;
+% }
+% \Return{Resultado}
+% \caption{Nombre del algoritmo}
+% \end{monoalgorithm}
+
+\section{Configuración Experimental}
+\label{sec:configuracion}
+
+Hardware, software, versiones de librerías, hiperparámetros y tiempos de
+ejecución. Este nivel de detalle es lo que hace reproducible el trabajo.
+
+\section{Métricas de Evaluación}
+\label{sec:metricas}
+
+Define cada métrica que reportarás, con su fórmula si no es de conocimiento
+común, y justifica por qué es la adecuada para tu problema.

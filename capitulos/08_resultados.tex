@@ -1,0 +1,57 @@
+% !TEX root = ../main.tex
+%%=====================================================================
+%%  RESULTADOS Y DISCUSIÓN
+%%  Separa con claridad LO QUE OBSERVASTE de LO QUE INTERPRETAS.
+%%  Si tu trabajo tiene dos o más frentes (p. ej. dos tareas distintas),
+%%  puedes dividir este archivo en varios capítulos.
+%%=====================================================================
+
+\newpage
+\chapter{Resultados y Discusión}
+\label{sec:resultados}
+
+Párrafo introductorio: anuncia qué resultados se presentan y en qué orden.
+
+\section{Resultados Principales}
+\label{sec:resultados_principales}
+
+Presenta los resultados de forma ordenada, apoyándote en tablas y figuras.
+Empieza por lo que responde directamente a tu pregunta de investigación.
+
+\begin{table}[H]
+\caption[Comparación de métodos]{Comparación del desempeño de los métodos
+evaluados. Los mejores valores por columna aparecen en negrita.}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Método} & \textbf{Métrica 1} & \textbf{Métrica 2} & \textbf{Métrica 3} \\
+\midrule
+Línea base & 0.712 & 0.684 & 0.703 \\
+Método A   & 0.845 & 0.791 & \textbf{0.822} \\
+Método B   & \textbf{0.867} & \textbf{0.803} & 0.815 \\
+\bottomrule
+\end{tabular}
+\label{tab:resultados}
+\end{table}
+
+Describe lo que muestra la Tabla~\ref{tab:resultados} sin interpretar todavía:
+qué método obtuvo qué valores, dónde están las diferencias mayores.
+
+\section{Análisis Complementario}
+\label{sec:analisis}
+
+Resultados secundarios: análisis por subgrupos, casos particulares, estudios
+de ablación o pruebas de sensibilidad. Aquí suele aparecer la información más
+interesante, porque explica el porqué de los resultados principales.
+
+\section{Discusión}
+\label{sec:discusion}
+
+Ahora sí, interpreta. Responde a tres preguntas:
+
+\begin{itemize}
+  \item ¿Qué significan estos resultados frente a la pregunta de investigación?
+  \item ¿Cómo se comparan con lo reportado en la literatura~\parencite{clave2}?
+  \item ¿Qué limitaciones tiene el trabajo? (Reconocerlas fortalece la tesis,
+        no la debilita. Un jurado las va a encontrar de todos modos.)
+\end{itemize}

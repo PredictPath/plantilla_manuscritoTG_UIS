@@ -1,0 +1,89 @@
+%%=====================================================================
+%%  PLANTILLA DE TRABAJO DE GRADO — Normas ICONTEC / UIS
+%%  Compilar con:  pdfLaTeX  +  Biber
+%%
+%%  ORDEN SUGERIDO DE TRABAJO
+%%    1. config/metadatos.tex   -> tus datos (título, autores, director)
+%%    2. capitulos/*.tex        -> tu contenido
+%%    3. bibliografia/referencias.bib -> tus referencias
+%%    4. figuras/               -> tus imágenes
+%%
+%%  Ver README.md para instrucciones de compilación.
+%%=====================================================================
+
+% Clase base (normas ICONTEC - UIS). Debe ser la primera línea de código.
+\documentclass[12pt,oneside,onecolumn,final,openright]{icontecUIS}
+
+% Configuración base: paquetes, márgenes, formato de títulos, bibliografía
+\input{config/estructura}
+
+% Paquetes adicionales y ajustes de estilo
+\input{config/preambulo}
+
+% Tus datos personales (portada, encabezados)
+\input{config/metadatos}
+
+% Archivo con tus referencias bibliográficas
+\addbibresource{bibliografia/referencias.bib}
+
+
+\begin{document}
+
+\decimalpoint      % punto decimal (usa \decimalcomma si prefieres coma)
+\onehalfspace      % interlineado 1.5 en el cuerpo del documento
+
+%---------------------------------------------------------------------
+% PORTADA
+%---------------------------------------------------------------------
+\maketitle
+
+%---------------------------------------------------------------------
+% PÁGINAS PRELIMINARES (sin numeración de capítulo)
+% Comenta las que no necesites.
+%---------------------------------------------------------------------
+\input{capitulos/00_dedicatoria}
+\input{capitulos/01_agradecimientos}
+
+\clearpage
+
+%---------------------------------------------------------------------
+% ÍNDICES
+%---------------------------------------------------------------------
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\setlength{\parskip}{0pt}
+
+%---------------------------------------------------------------------
+% RESUMEN / ABSTRACT (van antes de la introducción, sin numerar)
+%---------------------------------------------------------------------
+\input{capitulos/02_resumen_abstract}
+
+%---------------------------------------------------------------------
+% CUERPO DEL DOCUMENTO
+% Renombra, agrega o elimina capítulos según tu estructura.
+%---------------------------------------------------------------------
+\input{capitulos/03_introduccion}
+\input{capitulos/04_problema}
+\input{capitulos/05_objetivos}
+\input{capitulos/06_marco_referencial}
+\input{capitulos/07_metodologia}
+\input{capitulos/08_resultados}
+\input{capitulos/09_conclusiones}
+
+%---------------------------------------------------------------------
+% BIBLIOGRAFÍA
+%---------------------------------------------------------------------
+\clearpage
+\printbibliography[heading=bibintoc, title={Bibliografía}]
+
+%---------------------------------------------------------------------
+% APÉNDICES / ANEXOS
+%---------------------------------------------------------------------
+\input{capitulos/10_apendices}
+
+\end{document}
